@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "copilot-agent"
+version = "1.0.0"
+description = "A full-featured AI agent for GitHub Codespaces powered by GitHub Copilot"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "openai>=1.12.0",
+    "rich>=13.7.0",
+]
+
+[project.scripts]
+copilot-agent = "agent.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agent*"]
