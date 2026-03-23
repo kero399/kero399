@@ -1,0 +1,28 @@
+{
+  "name": "Copilot Agent",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bullseye",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "postCreateCommand": "pip install -e .",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "GitHub.copilot",
+        "GitHub.copilot-chat",
+        "ms-python.python",
+        "ms-python.vscode-pylance"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python"
+      }
+    }
+  },
+  "remoteEnv": {
+    "COPILOT_API_BASE": "https://api.githubcopilot.com",
+    "COPILOT_MODEL": "gpt-4o"
+  },
+  "forwardPorts": [],
+  "remoteUser": "vscode"
+}
